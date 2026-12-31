@@ -1,21 +1,21 @@
 #ifndef RPMCONTROLLER_H
 #define RPMCONTROLLER_H
 
-#include <QWidget>
 #include <QHBoxLayout>
-#include <QVBoxLayout>
-#include <QSlider>
-#include <QLineEdit>
-#include <QLabel>
 #include <QIntValidator>
+#include <QLabel>
+#include <QLineEdit>
+#include <QSlider>
+#include <QVBoxLayout>
+#include <QWidget>
 
 class RPMController : public QWidget
 {
     Q_OBJECT
 public:
     explicit RPMController(QWidget *parent = nullptr);
-private:
 
+private:
     inline static const QString rpmWidgetTitle{"RPM Control"};
     inline static const QString rpmLabelString{"RPM: "};
 
@@ -24,18 +24,16 @@ private:
     inline static const int setRpm{1000};
     inline static const int setMaxRpm{6000};
 
-    QLabel* rpmControlWidgetTitleLabel;
-    QLabel* rpmLabel;
-    QVBoxLayout* rpmWidgetLayout;
-    QVBoxLayout* rpmIndicatorLayout;
-    QLineEdit* rpmIndicator;
-    QLineEdit* maxRpmSetter;
-    QSlider* rpmSlider;
+    QLabel *rpmControlWidgetTitleLabel;
+    QLabel *rpmLabel;
+    QVBoxLayout *rpmWidgetLayout;
+    QVBoxLayout *rpmIndicatorLayout;
+    QLineEdit *rpmIndicator;
+    QLineEdit *maxRpmSetter;
+    QSlider *rpmSlider;
 
-
-
-    QValidator* maxRpmInputGuard;
-    QValidator* rpmInputGuard;
+    QValidator *maxRpmInputGuard;
+    QValidator *rpmInputGuard;
 
     int rpm;
     int maxRpm;

@@ -2,9 +2,9 @@
 
 GLSoundVisualizer::GLSoundVisualizer(QOpenGLWidget *parent)
     : QOpenGLWidget{parent}
-{
-}
+{}
 
-void GLSoundVisualizer::initializeGL() {
+void GLSoundVisualizer::initializeGL()
+{
     initializeOpenGLFunctions();
 }

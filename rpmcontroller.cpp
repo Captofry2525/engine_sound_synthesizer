@@ -1,7 +1,8 @@
 #include "rpmcontroller.h"
 
 RPMController::RPMController(QWidget *parent)
-    : QWidget{parent}, rpm{0}
+    : QWidget{parent}
+    , rpm{0}
 {
     rpmControlWidgetTitleLabel = new QLabel{};
     rpmLabel = new QLabel{};
