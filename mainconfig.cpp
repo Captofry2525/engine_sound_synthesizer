@@ -4,8 +4,9 @@ void mainConfig::setupMainLayout(MainWindow &w)
 {
     initUIElements();
     w.setCentralWidget(centralWidget);
+    setupSoundVisualizer();
     centralWidget->setLayout(boxLayout);
-    boxLayout->addWidget(glSoundVisualizer, 1);
+    boxLayout->addWidget(glSoundVisualizer, 2);
     boxLayout->addLayout(controlPanelSeparator, 1);
     controlPanelSeparator->addWidget(rpmController);
     controlPanelSeparator->addWidget(engineCylindersController);
@@ -18,7 +19,7 @@ void mainConfig::setupSoundVisualizer()
     //boxLayout->addWidget(debug_label,1);
 }
 
-void uiConfig::initUIElements()
+void mainConfig::initUIElements()
 {
     debug_label = new QLabel{"folkvalley"};
     centralWidget = new QWidget{};
@@ -30,4 +31,4 @@ void uiConfig::initUIElements()
     engineLayoutController = new EngineLayoutController{};
 }
 
-void uiConfig::setupRPMController() {}
+void mainConfig::setupRPMController() {}

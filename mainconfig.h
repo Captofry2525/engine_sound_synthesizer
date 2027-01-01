@@ -9,7 +9,7 @@
 #include "mainwindow.h"
 #include "rpmcontroller.h"
 
-namespace uiConfig {
+namespace mainConfig {
 static QLabel *debug_label;
 static QWidget *centralWidget;
 static QVBoxLayout *boxLayout;
@@ -25,6 +25,6 @@ void setupMainLayout(MainWindow &w);
 void setupSoundVisualizer();
 void setupRPMController();
 
-} // namespace uiConfig
+}
 
 #endif // MAINCONFIG_H

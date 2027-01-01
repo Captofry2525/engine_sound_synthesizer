@@ -18,6 +18,7 @@ public:
 private:
     inline static const QString rpmWidgetTitle{"RPM Control"};
     inline static const QString rpmLabelString{"RPM: "};
+    inline static const QString maxRpmLabelString{"Max RPM: "};
 
     inline static const int maxRpmBoundary{20000};
     inline static const int minRpmBoundary{10};
@@ -26,11 +27,13 @@ private:
 
     QLabel *rpmControlWidgetTitleLabel;
     QLabel *rpmLabel;
+    QLabel *maxRpmLabel;
     QVBoxLayout *rpmWidgetLayout;
     QVBoxLayout *rpmIndicatorLayout;
     QLineEdit *rpmIndicator;
     QLineEdit *maxRpmSetter;
     QSlider *rpmSlider;
+    QHBoxLayout * rpmSliderTextEditSeparator;
 
     QValidator *maxRpmInputGuard;
     QValidator *rpmInputGuard;

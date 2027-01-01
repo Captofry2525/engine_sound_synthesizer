@@ -6,25 +6,38 @@ RPMController::RPMController(QWidget *parent)
 {
     rpmControlWidgetTitleLabel = new QLabel{};
     rpmLabel = new QLabel{};
+    maxRpmLabel = new QLabel{};
     rpmWidgetLayout = new QVBoxLayout;
     rpmIndicatorLayout = new QVBoxLayout;
     rpmIndicator = new QLineEdit{};
     rpmSlider = new QSlider{};
     maxRpmSetter = new QLineEdit{};
+    rpmSliderTextEditSeparator = new QHBoxLayout{};
 
     this->setLayout(rpmWidgetLayout);
 
     rpmControlWidgetTitleLabel->setText(rpmWidgetTitle);
     rpmLabel->setText(rpmLabelString);
-    rpmIndicator->setText(QString::number(rpm));
+    maxRpmLabel->setText(maxRpmLabelString);
 
     rpmWidgetLayout->addWidget(rpmControlWidgetTitleLabel);
+    rpmWidgetLayout->addLayout(rpmSliderTextEditSeparator);
+
+    rpmIndicatorLayout->setAlignment(Qt::AlignTop | Qt::AlignLeft);
 
     rpmIndicatorLayout->addWidget(rpmLabel);
+    rpmLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     rpmIndicatorLayout->addWidget(rpmIndicator);
+    rpmIndicatorLayout->addWidget(maxRpmLabel);
+    rpmIndicatorLayout->addWidget(maxRpmSetter);
 
-    rpmWidgetLayout->addLayout(rpmIndicatorLayout);
-    rpmWidgetLayout->addWidget(rpmSlider);
+    rpmIndicator->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    maxRpmLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    maxRpmSetter->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+
+
+    rpmSliderTextEditSeparator->addWidget(rpmSlider);
+    rpmSliderTextEditSeparator->addLayout(rpmIndicatorLayout);
 
     rpmInputGuard = new QIntValidator{minRpmBoundary, maxRpmBoundary, this};
     maxRpmInputGuard = new QIntValidator{minRpmBoundary, maxRpmBoundary, this};
